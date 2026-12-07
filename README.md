@@ -89,7 +89,7 @@ Found a typo in a meaning, or want to add another public-domain deck? Contributi
 
 - **[Join Discord](https://chat.yeahben.com):** discuss structure and data accuracy, or share something you've built with this data.<br>
 - **[CardCarp](https://tarot.cardcarp.com):** a demo web app built on this dataset.<br>
-- **[Support the project](https://patronage.cardcarp.com):** help keep the dataset maintained.
+- **[Support the project](https://subscribe.cardcarp.com):** help keep the dataset maintained.
 
 <br>
 
