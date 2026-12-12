@@ -50,9 +50,14 @@ data/card/divinatory/01-rider-waite-smith/01-major-arcana/00-the-fool.yml
     └ set
       └ card
 
-data/blueprint/divinatory/01-rider-waite-smith/01-major-arcana/00-the-fool.yml
 data/set/divinatory/01-rider-waite-smith/01-major-arcana.yml
 data/collection/01-rider-waite-smith.yml
+```
+
+A blueprint exists once however many editions print it, so `data/blueprint/` is flat: one file per blueprint, named by its id and filed under its first letter (`0-9` for ids that start with a digit):
+
+```
+data/blueprint/t/the-fool-001.yml
 ```
 
 Collection type is the top level: `divinatory` for decks drawn to be read, `playing` for game-pattern tarots such as the Marseille, `extra` for supplements. 

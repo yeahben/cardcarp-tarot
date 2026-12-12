@@ -29,14 +29,16 @@ Every pull-request is automatically validated against the schema via GitHub Acti
 | Collection | `name` | `Rider-Waite-Smith` → `rider-waite-smith` |
 | Set | `name` | `Major Arcana` → `major-arcana` |
 | Card | `set` + `index` | `Wands` + `01` → `wands-01` |
-| Blueprint | `name` + `origin` | `The Fool` + `major-arcana-00` → `the-fool-major-arcana-00` |
+| Blueprint | its filename: `name` + counter in order of first appearance | `the-fool-001.yml` → `the-fool-001` |
 | Deck | `group` + `name` | `Rider-Waite-Smith` + `Full Deck` → `rider-waite-smith-full-deck` |
 
 So a card references its set as `set: Wands`, not `set: wands`. The build kebab-cases it for you.
 
-**`blueprint` is the one reference written in kebab-case**, because an blueprint has no single human name that identifies it: `blueprint: the-fool-major-arcana-00`, not `The Fool`. See below for why an blueprint needs the extra anchor.
+**`blueprint` is the one reference written in kebab-case**, because an blueprint has no single human name that identifies it: `blueprint: the-fool-001`, not `The Fool`. See below for why an blueprint needs the extra anchor.
 
-Filenames exist purely so editors can find things. The number prefix (`00-the-fool.yml`) is navigation, not identity. Renaming a file changes nothing about the data. If two records derive the same ID the build **fails and names both files**, rather than silently overwriting one.
+For every record but the blueprint, filenames exist purely so editors can find things: the number prefix (`00-the-fool.yml`) is navigation, not identity, and renaming a file changes nothing about the data. If two records derive the same ID the build **fails and names both files**, rather than silently overwriting one.
+
+A blueprint's filename **is** its ID: `{name}-{NNN}.yml` in `data/blueprint/{first letter}/` (`0-9` for a digit). `NNN` is a three-digit counter over blueprints of the same name, in order of first appearance (the release date of each one's `origin` set), so a folder lists same-name cards as a timeline. Nearly every blueprint is `001`. A new same-name blueprint takes the next free number and existing ids are never renumbered, so the build warns, rather than fails, when the numbers run against release order. It fails if the name part doesn't match the record's `name` or the file isn't in its first letter's folder.
 
 ### `origin` on blueprints
 
@@ -48,7 +50,7 @@ The two ID shapes answer different questions, and both are needed:
 
 | | identifies | shape | example |
 | --- | --- | --- | --- |
-| **Blueprint** | a card's meaning, shared by every printing of it | `name` + `origin` | `the-fool-major-arcana-00` |
+| **Blueprint** | a card's meaning, shared by every printing of it | `name` + counter in order of first appearance | `the-fool-001` |
 | **Card** | one specific printing | `set` + `index` | `major-arcana-00` |
 
 An blueprint answers *"what does this card mean?"* A card answers *"which printing is this?"*: its artist, its lettering, and the set it sits in.
@@ -63,6 +65,12 @@ list:
     major-arcana-00: 1         # The Fool
     wands-01: 1                # Ace of Wands
 ```
+
+<br>
+
+## 📇 Set and collection `index`
+
+On sets and collections, `index` is the familiar order a reader expects, not a count of releases: the Rider-Waite-Smith trumps come first, then the suits in Waite's order. Give one only where that order exists, and leave it off otherwise. Unnumbered sets sort after the numbered ones by `date`. A companion product takes a letter suffix, `01a`, so it sits straight after its parent.
 
 <br>
 

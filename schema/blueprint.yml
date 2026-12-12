@@ -6,7 +6,7 @@ name:
   required: true
 
 origin: # The printing this blueprint first appeared in, as '{set}-{index}'.
-        # The id is derived from name + origin, so adding a later edition
+        # The id, which is the filename, is name + a counter, numbered in origin's release order, so adding a later edition
         # never changes an existing blueprint's id.
   type: string
   required: true
